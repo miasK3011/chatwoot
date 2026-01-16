@@ -29,6 +29,13 @@ class ConfigLoader
   def general_configs
     @config_path ||= Rails.root.join('config')
     @general_configs ||= YAML.safe_load(File.read("#{@config_path}/installation_config.yml")).freeze
+
+    if ChatwootApp.enterprise? && File.exist?('enterprise/config/premium_installation_config.yml')
+      premium_configs = YAML.safe_load(File.read('enterprise/config/premium_installation_config.yml')).freeze
+      @general_configs += premium_configs
+    end
+
+    @general_configs
   end
 
   private

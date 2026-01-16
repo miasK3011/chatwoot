@@ -269,3 +269,5 @@ group :development, :test do
   gem 'spring'
   gem 'spring-watcher-listen'
 end
+
+gem "annotate", "~> 3.2", :group => :development
